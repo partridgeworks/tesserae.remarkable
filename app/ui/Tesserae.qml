@@ -492,16 +492,6 @@ Rectangle {
     }
 
     Rectangle {
-        id: statusBadge
-        visible: root.statusText !== "" && !root.controlsVisible && !root.settingsVisible && root.dashboardAvailable
-        z: 2
-        anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: 18
-        width: Math.min(statusLabel.implicitWidth + 34, parent.width * 0.72); height: 54
-        color: root.offline ? "#f1d8d0" : "#eceae3"; border.width: 2; radius: 8; opacity: 0.93
-        Text { id: statusLabel; anchors.centerIn: parent; text: root.statusText; elide: Text.ElideRight; width: parent.width - 24; font.pixelSize: 20; color: "#222" }
-    }
-
-    Rectangle {
         id: controls
         visible: root.controlsVisible
         z: 5
