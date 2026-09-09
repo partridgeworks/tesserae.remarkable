@@ -127,6 +127,12 @@ make deploy TABLET=root@10.11.99.1
 self-check on the tablet, and restarts a running backend. Settings, cache and
 pairing survive a redeploy.
 
+When redeploying a newer version, note that xochitl keeps the app's QML cached
+in memory once it has been opened. A new backend is picked up on the next
+launch, but a changed screen layout needs xochitl restarted: reboot the tablet
+(or `ssh root@10.11.99.1 systemctl restart xochitl`, which on some firmware
+also reboots), then run `/home/root/xovi/start` and open the app again.
+
 Prefer to copy by hand? After `make build`:
 
 ```

@@ -42,4 +42,5 @@ ssh "$TABLET" "
   mv $APP_DEST.new $APP_DEST
   rm -rf $APP_DEST.old
   echo 'Installed. On the tablet, open AppLoad and tap Tesserae.'
+  echo 'If the app was open before and its screens changed, reboot the tablet first: xochitl caches the loaded QML.'
 "
