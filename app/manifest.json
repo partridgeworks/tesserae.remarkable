@@ -1,0 +1,8 @@
+{
+  "name": "Tesserae",
+  "loadsBackend": true,
+  "entry": "/ui/Tesserae.qml",
+  "id": "tesserae.remarkable",
+  "supportsScaling": true,
+  "canHaveMultipleFrontends": false
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Tesserae for reMarkable: a mosaic of tiles in e-ink greys. -->
+  <rect x="16" y="16" width="480" height="480" rx="72" fill="#111"/>
+  <rect x="34" y="34" width="444" height="444" rx="56" fill="#f5f3ec"/>
+  <g>
+    <rect x="102" y="102" width="68" height="68" fill="#111" transform="rotate(-4 136 136)"/>
+    <rect x="184" y="102" width="68" height="68" fill="#6e6e6e"/>
+    <rect x="266" y="102" width="68" height="68" fill="#3c3c3c"/>
+    <rect x="348" y="102" width="68" height="68" fill="#bebebe" transform="rotate(4 382 136)"/>
+    <rect x="102" y="184" width="68" height="68" fill="#969696"/>
+    <rect x="184" y="184" width="68" height="68" fill="#e1e1e1"/>
+    <rect x="266" y="184" width="68" height="68" fill="#111"/>
+    <rect x="348" y="184" width="68" height="68" fill="#6e6e6e"/>
+    <rect x="102" y="266" width="68" height="68" fill="#3c3c3c"/>
+    <rect x="184" y="266" width="68" height="68" fill="#bebebe"/>
+    <rect x="266" y="266" width="68" height="68" fill="#969696"/>
+    <rect x="348" y="266" width="68" height="68" fill="#e1e1e1"/>
+    <rect x="102" y="348" width="68" height="68" fill="#bebebe" transform="rotate(4 136 382)"/>
+    <rect x="184" y="348" width="68" height="68" fill="#111"/>
+    <rect x="266" y="348" width="68" height="68" fill="#6e6e6e"/>
+    <rect x="348" y="348" width="68" height="68" fill="#3c3c3c" transform="rotate(-4 382 382)"/>
+  </g>
+</svg>

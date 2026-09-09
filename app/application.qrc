@@ -1,0 +1,5 @@
+<RCC>
+  <qresource>
+    <file>ui/Tesserae.qml</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,19 @@
+name: Compatibility report
+description: Report a tablet, firmware or Tesserae version that works or does not
+body:
+  - type: input
+    id: tablet
+    attributes:
+      label: Tablet and reMarkable OS version
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Tesserae version
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked and what did not
+    validations:
+      required: true

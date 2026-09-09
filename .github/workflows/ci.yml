@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install Qt tools and shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck qt6-base-dev-tools qt6-declarative-dev-tools
+      - name: Formatting
+        run: test -z "$(gofmt -l backend)"
+      - name: Unit tests and vet
+        run: |
+          go test -race ./...
+          go vet ./...
+      - name: Shell and Python checks
+        run: |
+          shellcheck device/*.sh scripts/*.sh
+          python3 -m compileall -q scripts tests
+      - name: QML lint and resources
+        run: |
+          /usr/lib/qt6/bin/qmllint -W 0 -I tests/qml-stubs app/ui/Tesserae.qml
+          /usr/lib/qt6/libexec/rcc --binary -o /tmp/resources.rcc app/application.qrc
+          test -s /tmp/resources.rcc
+      - name: Device builds
+        env:
+          GOOS: linux
+          CGO_ENABLED: "0"
+        run: |
+          GOARCH=arm64 go build -buildvcs=false -trimpath -ldflags="-s -w -X main.version=$(cat VERSION)" -o /tmp/tesserae-remarkable-aarch64 ./backend/cmd/tesserae-remarkable
+          GOARCH=arm GOARM=7 go build -buildvcs=false -trimpath -ldflags="-s -w -X main.version=$(cat VERSION)" -o /tmp/tesserae-remarkable-arm32 ./backend/cmd/tesserae-remarkable
+      - name: AppLoad protocol integration
+        run: |
+          CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags='-s -w -X main.version=integration' -o /tmp/tesserae-backend ./backend/cmd/tesserae-remarkable
+          CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags='-s -w' -o /tmp/tesserae-mock ./backend/cmd/tesserae-mock
+          python3 tests/appload_harness.py /tmp/tesserae-backend /tmp/tesserae-mock
+      - name: Hardware catalog entries are valid JSON
+        run: |
+          for f in server/hardware/remarkable/*.json; do python3 -m json.tool "$f" >/dev/null; done
+      - name: Dependency vulnerability scan
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...

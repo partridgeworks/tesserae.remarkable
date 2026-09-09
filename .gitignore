@@ -1,2 +1,12 @@
-reference-software/
+/build/
+/dist/
+/release/
+*.log
+config.json
+/cache/
+.idea/
+.vscode/
+coverage.out
+__pycache__/
+*.pyc
 .DS_Store

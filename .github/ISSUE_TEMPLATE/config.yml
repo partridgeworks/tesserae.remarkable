@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/partridgeworks/tesserae.remarkable/security/advisories/new
+    about: Report a vulnerability privately.
+  - name: Tesserae documentation
+    url: https://docs.tesserae.ink
+    about: Server setup, dashboards and the client protocol.
