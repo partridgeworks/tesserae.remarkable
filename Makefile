@@ -11,7 +11,7 @@
 VERSION ?= $(shell cat VERSION)
 TABLET  ?= root@10.11.99.1
 QT_BIN  ?= $(shell for d in /opt/homebrew/opt/qt/bin /usr/local/opt/qt/bin /usr/lib/qt6/bin /usr/lib/x86_64-linux-gnu/qt6/bin; do [ -x $$d/qmllint ] && echo $$d && break; done)
-RCC     ?= $(shell for c in $(QT_BIN)/rcc $(QT_BIN)/../share/qt/libexec/rcc $(QT_BIN)/../libexec/rcc /usr/lib/qt6/libexec/rcc; do [ -x $$c ] && echo $$c && break; done)
+RCC     ?= $(shell for c in $(QT_BIN)/rcc $(QT_BIN)/../share/qt/libexec/rcc $(QT_BIN)/../libexec/rcc $(QT_BIN)/../rcc /usr/lib/qt6/libexec/rcc /usr/lib/qt6/rcc; do [ -x $$c ] && echo $$c && break; done)
 QMLLINT ?= $(QT_BIN)/qmllint
 GOFLAGS  = -buildvcs=false -trimpath
 LDFLAGS  = -s -w -X main.version=$(VERSION)
