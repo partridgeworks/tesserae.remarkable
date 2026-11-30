@@ -144,10 +144,10 @@ Rectangle {
         // Its signal is the same full-panel refresh used by the five-finger
         // cleanup gesture. Locate it without depending on private object IDs.
         var cursor = root.parent
-        for (var depth = 0; cursor && depth < 8; ++depth) {
-            var children = cursor.children || []
-            for (var i = 0; i < children.length; ++i) {
-                var candidate = children[i]
+        for (let depth = 0; cursor && depth < 8; ++depth) {
+            let children = cursor.children || []
+            for (let i = 0; i < children.length; ++i) {
+                let candidate = children[i]
                 if (candidate && candidate.requestFullRefresh !== undefined
                         && candidate.refreshMode !== undefined) {
                     candidate.requestFullRefresh()
@@ -193,7 +193,7 @@ Rectangle {
         if (phase === "unconfigured") return "Not set up yet. Enter the Tesserae server address below."
         if (phase === "paired") {
             if (s.renderer_mismatch) return "Paired as " + (appConfig.device_id || "?") + ", but " + s.renderer_mismatch + "."
-            var t = "Paired as " + (appConfig.device_id || "?") + " (announced kind " + (s.paired_kind || "?") + ")"
+            let t = "Paired as " + (appConfig.device_id || "?") + " (announced kind " + (s.paired_kind || "?") + ")"
             if (s.kind_fallback) t += "\nThe server does not know the " + s.kind + " hardware entry, so a generic kind is in use. Install the entry from the README to get the right renderer; the app moves over automatically."
             return t
         }
@@ -221,8 +221,8 @@ Rectangle {
     function loadBrightnessSchedule() {
         var source = appConfig.brightness_schedule || []
         var slots = []
-        for (var i = 0; i < 336; ++i) {
-            var value = i < source.length ? Number(source[i]) : -1
+        for (let i = 0; i < 336; ++i) {
+            let value = i < source.length ? Number(source[i]) : -1
             slots.push(value >= 0 && value <= 100 ? Math.round(value) : -1)
         }
         scheduleSlots = slots
@@ -269,8 +269,8 @@ Rectangle {
     }
     function scheduleSelectionUsesDefault() {
         if (scheduleStartDay < 0 || scheduleStartSlot < 0) return false
-        for (var slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
-            for (var day = selectedFirstDay(); day <= selectedLastDay(); ++day) {
+        for (let slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
+            for (let day = selectedFirstDay(); day <= selectedLastDay(); ++day) {
                 if (scheduleSlots[slot * 7 + day] >= 0) return false
             }
         }
@@ -300,8 +300,8 @@ Rectangle {
     function applyBrightnessToSelection(percent) {
         if (scheduleStartDay < 0 || scheduleStartSlot < 0) return
         var slots = scheduleSlots.slice(0)
-        for (var slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
-            for (var day = selectedFirstDay(); day <= selectedLastDay(); ++day) {
+        for (let slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
+            for (let day = selectedFirstDay(); day <= selectedLastDay(); ++day) {
                 slots[slot * 7 + day] = Math.max(0, Math.min(100, Math.round(percent)))
             }
         }
@@ -312,8 +312,8 @@ Rectangle {
     function clearBrightnessSelection() {
         if (scheduleStartDay < 0 || scheduleStartSlot < 0) return
         var slots = scheduleSlots.slice(0)
-        for (var slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
-            for (var day = selectedFirstDay(); day <= selectedLastDay(); ++day) slots[slot * 7 + day] = -1
+        for (let slot = selectedFirstSlot(); slot <= selectedLastSlot(); ++slot) {
+            for (let day = selectedFirstDay(); day <= selectedLastDay(); ++day) slots[slot * 7 + day] = -1
         }
         scheduleSlots = slots
         scheduleDirty = true
@@ -375,7 +375,7 @@ Rectangle {
             else if (type === 105) {
                 historyModel.clear()
                 if (Array.isArray(data)) {
-                    for (var i=0; i<data.length; ++i) historyModel.append(data[i])
+                    for (let i=0; i<data.length; ++i) historyModel.append(data[i])
                 }
             }
             else if (type === 106) { testResult.text = data.message || ""; testResult.color = data.ok ? "#124e2c" : "#7a1515" }
@@ -713,9 +713,9 @@ Rectangle {
                         var last = new Date(samples[samples.length - 1].at).getTime()
                         if (last <= first) last = first + 1
                         ctx.strokeStyle = "#111111"; ctx.lineWidth = 4; ctx.beginPath()
-                        for (var i = 0; i < samples.length; ++i) {
-                            var x = left + (new Date(samples[i].at).getTime() - first) * (right - left) / (last - first)
-                            var y = bottom - Math.max(0, Math.min(100, samples[i].percent)) * (bottom - top) / 100
+                        for (let i = 0; i < samples.length; ++i) {
+                            let x = left + (new Date(samples[i].at).getTime() - first) * (right - left) / (last - first)
+                            let y = bottom - Math.max(0, Math.min(100, samples[i].percent)) * (bottom - top) / 100
                             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y)
                         }
                         ctx.stroke()

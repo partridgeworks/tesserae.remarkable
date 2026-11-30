@@ -30,7 +30,7 @@ os_version=$(sed -n 's/^IMG_VERSION="\{0,1\}\([^" ]*\)"\{0,1\}$/\1/p' /etc/os-re
 # back to the last line it shipped instead of ending with the current one.
 case "$device" in
   rm1) case "$os_version" in 3.2[0-7].*) ;; *) echo "Refusing installation: unsupported reMarkable OS $os_version on the reMarkable 1 (supported: 3.20.x to 3.27.x)" >&2; exit 25;; esac ;;
-  *) case "$os_version" in 3.26.*|3.27.*) ;; *) echo "Refusing installation: unsupported reMarkable OS $os_version (supported: 3.26.x and 3.27.x)" >&2; exit 25;; esac ;;
+  *) case "$os_version" in 3.26.*|3.27.*|3.28.*|3.29.*) ;; *) echo "Refusing installation: unsupported reMarkable OS $os_version (supported: 3.26.x to 3.29.x)" >&2; exit 25;; esac ;;
 esac
 
 [ -d /home/root/xovi ] || { echo "Compatible XOVI is not installed; inspect OS compatibility before installing it." >&2; exit 21; }

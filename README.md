@@ -56,7 +56,7 @@ tablet's display stack. For the Paper Pro it sends a plain 24-bit PNG.
 
 |          |                                                                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Tablet   | reMarkable 2 or reMarkable 1 on OS 3.20 to 3.27, or a Paper Pro on 3.26 or 3.27, with Developer Mode (SSH) enabled and[XOVI + AppLoad](https://github.com/asivery/rm-appload) installed |
+| Tablet   | reMarkable 2 on OS 3.26 to 3.29, reMarkable 1 on 3.20 to 3.27, or a Paper Pro on 3.26 to 3.29, with Developer Mode (SSH) enabled and[XOVI + AppLoad](https://github.com/asivery/rm-appload) installed |
 | Server   | A running[Tesserae](https://docs.tesserae.ink/install/server/) (0.392 or newer), reachable from the tablet's Wi-Fi network. Plain `http://` on your LAN is fine                       |
 | Computer | macOS, Linux or Windows with Go 1.22+ and Qt 6 (for `rcc`), and SSH access to the tablet                                                                                           |
 
